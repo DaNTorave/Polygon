@@ -1,0 +1,1056 @@
+================================================================================
+ЭКСПОРТ ПРОЕКТА
+================================================================================
+Директория проекта: C:\Users\torgo\Documents\Programming\Polygon\react-app
+Дата экспорта: 2026-12-05 22:37:26
+================================================================================
+
+СТРУКТУРА ПРОЕКТА
+================================================================================
+
+react-app/
+  [TXT] .gitignore
+  [TXT] README.md
+  [TXT] directory.py
+  [TXT] package.json
+  |-- public/
+    [TXT] index.html
+  |-- src/
+    [TXT] App.css
+    [TXT] App.jsx
+    [TXT] index.js
+    |-- componets/
+      |-- AuthForm/
+        [TXT] AuthForm.jsx
+        [TXT] Test.jsx
+    |-- containers/
+      |-- modal/
+        [TXT] Modal.css
+        [TXT] Modal.jsx
+
+Всего: 12 файлов, 6 директорий
+
+
+================================================================================
+СОДЕРЖИМОЕ ФАЙЛОВ
+================================================================================
+
+
+================================================================================
+ФАЙЛ: .gitignore
+================================================================================
+Путь: C:\Users\torgo\Documents\Programming\Polygon\react-app\.gitignore
+Размер: 310 байт
+================================================================================
+
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.js
+
+# testing
+/coverage
+
+# production
+/build
+
+# misc
+.DS_Store
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+
+================================================================================
+ФАЙЛ: README.md
+================================================================================
+Путь: C:\Users\torgo\Documents\Programming\Polygon\react-app\README.md
+Размер: 3,359 байт
+================================================================================
+
+# Getting Started with Create React App
+
+This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+
+## Available Scripts
+
+In the project directory, you can run:
+
+### `npm start`
+
+Runs the app in the development mode.\
+Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+
+The page will reload when you make changes.\
+You may also see any lint errors in the console.
+
+### `npm test`
+
+Launches the test runner in the interactive watch mode.\
+See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+
+### `npm run build`
+
+Builds the app for production to the `build` folder.\
+It correctly bundles React in production mode and optimizes the build for the best performance.
+
+The build is minified and the filenames include the hashes.\
+Your app is ready to be deployed!
+
+See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+
+### `npm run eject`
+
+**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+
+If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+
+Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+
+You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+
+## Learn More
+
+You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+
+To learn React, check out the [React documentation](https://reactjs.org/).
+
+### Code Splitting
+
+This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+
+### Analyzing the Bundle Size
+
+This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+
+### Making a Progressive Web App
+
+This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+
+### Advanced Configuration
+
+This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+
+### Deployment
+
+This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+
+### `npm run build` fails to minify
+
+This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+
+
+================================================================================
+ФАЙЛ: directory.py
+================================================================================
+Путь: C:\Users\torgo\Documents\Programming\Polygon\react-app\directory.py
+Размер: 12,834 байт
+================================================================================
+
+import os
+import sys
+import argparse
+from pathlib import Path
+from datetime import datetime
+
+export_file_name = "react-app"
+
+# Расширения текстовых файлов по умолчанию
+TEXT_EXTENSIONS = {
+    '.txt', '.py', '.js', '.html', '.css', '.json', '.xml', '.yaml', '.yml',
+    '.md', '.rst', '.ini', '.cfg', '.conf', '.sh', '.bash', '.zsh', '.fish',
+    '.c', '.cpp', '.h', '.hpp', '.java', '.kt', '.scala', '.go', '.rs',
+    '.php', '.rb', '.pl', '.lua', '.sql', '.vue', '.jsx', '.tsx', '.ts',
+    '.swift', '.m', '.mm', '.cs', '.vb', '.fs', '.fsx', '.ps1', '.bat',
+    '.cmd', '.dockerfile', '.makefile', '.cmake', '.gradle', '.properties',
+    '.toml', '.lock', '.env', '.gitignore', '.dockerignore'
+}
+
+# Директории для игнорирования
+IGNORE_DIRS = {
+    '__pycache__', '.git', '.svn', '.hg', '.idea', '.vscode',
+    'node_modules', 'venv', 'env', '.venv', '.env', 'dist', 'build',
+    'target', 'out', 'tmp', 'temp', 'logs', 'coverage', '.pytest_cache',
+    '.mypy_cache', '.tox', '.eggs', '*.egg-info',
+}
+
+# Файлы для игнорирования
+IGNORE_FILES = {
+    '.DS_Store', 'Thumbs.db', 'desktop.ini', 'package-lock.json'
+}
+
+# Размер чанка для потокового чтения (1 МБ)
+CHUNK_SIZE = 1024 * 1024
+
+# Кодировки для последовательной попытки декодирования
+ENCODINGS = ('utf-8-sig', 'utf-8', 'utf-16', 'cp1251', 'latin-1')
+
+
+def should_ignore_path(path: Path, root_dir: Path, ignore_hidden: bool = False, output_file: Path = None) -> bool:
+    """Проверяет, должен ли путь быть проигнорирован относительно корня проекта."""
+    if output_file is not None:
+        try:
+            if path.resolve() == output_file.resolve():
+                return True
+        except OSError:
+            pass
+
+    try:
+        rel_path = path.relative_to(root_dir)
+        parts = rel_path.parts
+    except ValueError:
+        parts = (path.name,)
+
+    if not parts:
+        return False
+
+    if ignore_hidden and any(part.startswith('.') for part in parts):
+        return True
+
+    for part in parts:
+        for ignore in IGNORE_DIRS:
+            if ignore.startswith('*'):
+                if part.endswith(ignore[1:]):
+                    return True
+            elif part == ignore:
+                return True
+
+    if path.is_file() and path.name in IGNORE_FILES:
+        return True
+
+    return False
+
+
+def is_text_file(file_path: Path) -> bool:
+    """Определяет, является ли файл текстовым, проверяя структуру байтов."""
+    if file_path.suffix.lower() in TEXT_EXTENSIONS:
+        return True
+
+    try:
+        with open(file_path, 'rb') as f:
+            sample = f.read(65536)
+    except OSError:
+        return False
+
+    if not sample:
+        return True
+
+    if sample.startswith((b'\xff\xfe', b'\xfe\xff', b'\xef\xbb\xbf')):
+        return True
+
+    if b'\x00' in sample:
+        return False
+
+    for enc in ('utf-8', 'cp1251', 'latin-1'):
+        try:
+            sample.decode(enc)
+            return True
+        except UnicodeDecodeError:
+            for trim in range(1, 5):
+                if len(sample) > trim:
+                    try:
+                        sample[:-trim].decode(enc)
+                        return True
+                    except UnicodeDecodeError:
+                        continue
+
+    return False
+
+
+def _detect_full_encoding(file_path: Path) -> str:
+    """Подбирает кодировку, при которой файл читается целиком без ошибок декодирования."""
+    try:
+        with open(file_path, 'rb') as f:
+            header = f.read(4)
+    except OSError:
+        return 'utf-8'
+
+    if header.startswith(b'\xef\xbb\xbf'):
+        candidates = ('utf-8-sig', 'latin-1')
+    elif header.startswith((b'\xff\xfe', b'\xfe\xff')):
+        candidates = ('utf-16', 'latin-1')
+    else:
+        candidates = ('utf-8', 'cp1251', 'latin-1')
+
+    for enc in candidates:
+        try:
+            with open(file_path, 'r', encoding=enc, errors='strict', newline='') as f:
+                while f.read(CHUNK_SIZE):
+                    pass
+            return enc
+        except UnicodeDecodeError:
+            continue
+        except OSError:
+            return 'utf-8'
+
+    return 'latin-1'
+
+
+def write_file_content_streaming(out, file_path: Path) -> None:
+    """Записывает полное содержимое файла в выходной поток с точным сохранением всех символов."""
+    encoding = _detect_full_encoding(file_path)
+
+    try:
+        with open(file_path, 'r', encoding=encoding, errors='strict', newline='') as f:
+            while True:
+                chunk = f.read(CHUNK_SIZE)
+                if not chunk:
+                    break
+                out.write(chunk)
+    except Exception as e:
+        out.write(f"[Ошибка чтения файла: {e}]\n")
+
+
+def write_file_header(file, file_path: Path, base_path: Path) -> None:
+    """Записывает заголовок файла."""
+    rel_path = file_path.relative_to(base_path)
+    file.write(f"\n{'=' * 80}\n")
+    file.write(f"ФАЙЛ: {rel_path}\n")
+    file.write(f"{'=' * 80}\n")
+    file.write(f"Путь: {file_path}\n")
+    try:
+        file.write(f"Размер: {file_path.stat().st_size:,} байт\n")
+    except OSError:
+        file.write("Размер: [недоступен]\n")
+    file.write(f"{'=' * 80}\n\n")
+
+
+def export_project_structure(
+    root_dir: Path,
+    output_file: Path,
+    include_content: bool = True,
+    include_tree: bool = True,
+    ignore_hidden: bool = False,
+    max_depth: int = None
+) -> None:
+    """Экспортирует структуру и полное содержимое всех файлов проекта."""
+    root_dir = root_dir.resolve()
+    output_file = output_file.resolve()
+
+    with open(output_file, 'w', encoding='utf-8', newline='') as f:
+        f.write(f"{'=' * 80}\n")
+        f.write("ЭКСПОРТ ПРОЕКТА\n")
+        f.write(f"{'=' * 80}\n")
+        f.write(f"Директория проекта: {root_dir}\n")
+        f.write(f"Дата экспорта: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
+        f.write(f"{'=' * 80}\n\n")
+
+        if include_tree:
+            f.write("СТРУКТУРА ПРОЕКТА\n")
+            f.write(f"{'=' * 80}\n\n")
+
+            files_found = 0
+            dirs_found = 0
+
+            for root, dirs, files in os.walk(root_dir):
+                current_path = Path(root)
+                depth = len(current_path.relative_to(root_dir).parts)
+
+                if max_depth is not None and depth >= max_depth:
+                    dirs[:] = []
+                else:
+                    dirs[:] = sorted(
+                        d for d in dirs
+                        if not should_ignore_path(current_path / d, root_dir, ignore_hidden, output_file)
+                    )
+
+                if max_depth is not None and depth > max_depth:
+                    continue
+
+                rel_path = current_path.relative_to(root_dir)
+                indent = "  " * depth
+                if str(rel_path) == '.':
+                    f.write(f"{root_dir.name}/\n")
+                else:
+                    f.write(f"{indent}|-- {current_path.name}/\n")
+
+                dirs_found += 1
+
+                for file in sorted(files):
+                    file_path = current_path / file
+                    if should_ignore_path(file_path, root_dir, ignore_hidden, output_file):
+                        continue
+                    files_found += 1
+                    file_indent = "  " * (depth + 1)
+                    file_mark = "[TXT]" if is_text_file(file_path) else "[BIN]"
+                    f.write(f"{file_indent}{file_mark} {file}\n")
+
+            f.write(f"\nВсего: {files_found} файлов, {max(0, dirs_found - 1)} директорий\n\n")
+
+        if include_content:
+            f.write("\n" + "=" * 80 + "\n")
+            f.write("СОДЕРЖИМОЕ ФАЙЛОВ\n")
+            f.write("=" * 80 + "\n\n")
+
+            for root, dirs, files in os.walk(root_dir):
+                current_path = Path(root)
+                depth = len(current_path.relative_to(root_dir).parts)
+
+                if max_depth is not None and depth >= max_depth:
+                    dirs[:] = []
+                else:
+                    dirs[:] = sorted(
+                        d for d in dirs
+                        if not should_ignore_path(current_path / d, root_dir, ignore_hidden, output_file)
+                    )
+
+                if max_depth is not None and depth > max_depth:
+                    continue
+
+                for file in sorted(files):
+                    file_path = current_path / file
+                    if should_ignore_path(file_path, root_dir, ignore_hidden, output_file):
+                        continue
+
+                    if is_text_file(file_path):
+                        write_file_header(f, file_path, root_dir)
+                        write_file_content_streaming(f, file_path)
+                        f.write("\n")
+                    else:
+                        rel_path = file_path.relative_to(root_dir)
+                        f.write(f"\n{'=' * 80}\n")
+                        f.write(f"ФАЙЛ: {rel_path} [ПРОПУЩЕН - БИНАРНЫЙ]\n")
+                        f.write(f"{'=' * 80}\n\n")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(
+        description='Экспорт структуры и содержимого директории проекта в текстовый файл'
+    )
+    parser.add_argument('directory', nargs='?', default=None,
+                        help='Директория для экспорта (по умолчанию: текущая)')
+    parser.add_argument('-o', '--output', default=None,
+                        help=f'Выходной файл (по умолчанию: {export_file_name}.txt)')
+    parser.add_argument('--no-content', action='store_true',
+                        help='Не включать содержимое файлов')
+    parser.add_argument('--no-tree', action='store_true',
+                        help='Не включать структуру директорий')
+    parser.add_argument('--ignore-hidden', action='store_true',
+                        help='Игнорировать скрытые файлы и директории')
+    parser.add_argument('--max-depth', type=int,
+                        help='Максимальная глубина обхода')
+
+    args = parser.parse_args()
+
+    if args.directory is None:
+        user_input = input("Введите путь к директории для экспорта (Enter для текущей): ").strip()
+        args.directory = user_input if user_input else '.'
+
+    if args.output is None:
+        user_input = input(f"Введите имя выходного файла (Enter для '{export_file_name}.txt'): ").strip()
+        if not user_input:
+            args.output = f"{export_file_name}.txt"
+        elif user_input.endswith('.txt'):
+            args.output = user_input
+        else:
+            args.output = f"{user_input}.txt"
+
+    root_dir = Path(args.directory)
+    if not root_dir.exists():
+        print(f"Ошибка: директория '{root_dir}' не существует!", file=sys.stderr)
+        sys.exit(1)
+    if not root_dir.is_dir():
+        print(f"Ошибка: '{root_dir}' не является директорией!", file=sys.stderr)
+        sys.exit(1)
+
+    output_path = Path(args.output)
+
+    print(f"Экспорт проекта из: {root_dir.absolute()}")
+    print(f"В файл: {output_path.absolute()}")
+    print("Идет обработка...")
+
+    try:
+        export_project_structure(
+            root_dir=root_dir,
+            output_file=output_path,
+            include_content=not args.no_content,
+            include_tree=not args.no_tree,
+            ignore_hidden=args.ignore_hidden,
+            max_depth=args.max_depth
+        )
+        print(f"\nЭкспорт завершен. Результат сохранен в: {output_path.absolute()}")
+    except Exception as e:
+        print(f"\nОшибка при экспорте: {e}", file=sys.stderr)
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()
+
+================================================================================
+ФАЙЛ: package.json
+================================================================================
+Путь: C:\Users\torgo\Documents\Programming\Polygon\react-app\package.json
+Размер: 854 байт
+================================================================================
+
+{
+  "name": "react-app-dev",
+  "version": "0.1.0",
+  "private": true,
+  "dependencies": {
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^13.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-scripts": "5.0.1",
+    "web-vitals": "^2.1.4"
+  },
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build",
+    "test": "react-scripts test",
+    "eject": "react-scripts eject"
+  },
+  "eslintConfig": {
+    "extends": [
+      "react-app",
+      "react-app/jest"
+    ]
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  }
+}
+
+
+================================================================================
+ФАЙЛ: public\index.html
+================================================================================
+Путь: C:\Users\torgo\Documents\Programming\Polygon\react-app\public\index.html
+Размер: 218 байт
+================================================================================
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <div id="root"></div>
+</body>
+</html>
+
+================================================================================
+ФАЙЛ: src\App.css
+================================================================================
+Путь: C:\Users\torgo\Documents\Programming\Polygon\react-app\src\App.css
+Размер: 39 байт
+================================================================================
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+================================================================================
+ФАЙЛ: src\App.jsx
+================================================================================
+Путь: C:\Users\torgo\Documents\Programming\Polygon\react-app\src\App.jsx
+Размер: 2,235 байт
+================================================================================
+
+import { Login, Register } from './componets/AuthForm/AuthForm';
+import { useModal } from './containers/modal/Modal';
+import './App.css';
+
+function App() {
+  const { openModal } = useModal();
+
+  // 1. Несколько разделов (передаём массив) -> сверху кнопки
+  const handleOpenMulti = () => {
+    openModal([
+      { label: 'Логин', content: <Login /> },
+      { label: 'Рега', content: <Register /> },
+    ]);
+  };
+
+  // 2. Один раздел (передаём один такой же объект) -> сверху текст
+  const handleOpenSingle = () => {
+    openModal({
+      label: 'Вход в аккаунт',
+      content: <Login />,
+      headerMode: 'title'
+    });
+  };
+
+  // 3. Без заголовка (не передаём label или ставим showLabel: false)
+  const handleOpenNoLabel = () => {
+    openModal({
+      content: <Login />,
+    });
+  };
+
+  function StepOne() {
+    const { nextTab } = useModal();
+    return (
+      <div>
+        <p>Содержимое первого шага</p>
+        <button type="button" onClick={nextTab}>
+          Перейти к шагу 2
+        </button>
+      </div>
+    );
+  }
+
+  function StepTwo() {
+    const { prevTab, closeModal } = useModal();
+    return (
+      <div>
+        <p>Содержимое второго шага</p>
+        <button type="button" onClick={prevTab}>
+          Назад
+        </button>
+        <button type="button" onClick={closeModal}>
+          Завершить
+        </button>
+      </div>
+    );
+  }
+
+  // Вызов в App.jsx:
+  openModal(
+    [
+      { id: 'step1', label: 'Шаг 1. Выбор параметров', content: <StepOne /> },
+      { id: 'step2', label: 'Шаг 2. Подтверждение', content: <StepTwo /> },
+    ],
+    { headerMode: 'title' }
+  );
+
+  return (
+    <div>
+      <button type="button" onClick={handleOpenMulti}>
+        Несколько разделов
+      </button>
+      <button type="button" onClick={handleOpenSingle}>
+        Один раздел
+      </button>
+      <button type="button" onClick={handleOpenNoLabel}>
+        Без заголовка
+      </button>
+    </div>
+  );
+}
+
+export default App;
+
+================================================================================
+ФАЙЛ: src\index.js
+================================================================================
+Путь: C:\Users\torgo\Documents\Programming\Polygon\react-app\src\index.js
+Размер: 333 байт
+================================================================================
+
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import App from './App';
+import { ModalProvider } from './containers/modal/Modal';
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(
+  <ModalProvider>
+    <React.StrictMode>
+      <App />
+    </React.StrictMode>
+  </ModalProvider>
+);
+
+
+================================================================================
+ФАЙЛ: src\componets\AuthForm\AuthForm.jsx
+================================================================================
+Путь: C:\Users\torgo\Documents\Programming\Polygon\react-app\src\componets\AuthForm\AuthForm.jsx
+Размер: 1,039 байт
+================================================================================
+
+import React from 'react';
+import { useModal } from '../../containers/modal/Modal';
+
+function ResetPassword() {
+  const { removeTab } = useModal();
+
+  return (
+    <div>
+      <p>Введите почту для сброса пароля</p>
+      <button type="button" onClick={() => removeTab('reset')}>
+        Готово (убрать этот раздел)
+      </button>
+    </div>
+  );
+}
+
+export function Login() {
+  const { addTab } = useModal();
+
+  const handleOpenReset = () => {
+    // Добавляем раздел прямо в текущую открытую модалку и переключаемся на него
+    addTab({
+      id: 'reset',
+      label: 'Сброс пароля',
+      content: <ResetPassword />,
+    });
+  };
+
+  return (
+    <div>
+      <p>Типа вход</p>
+      <button type="button" onClick={handleOpenReset}>
+        Забыли пароль?
+      </button>
+    </div>
+  );
+}
+
+export function Register() {
+  return <p>Типа рега</p>;
+}
+
+================================================================================
+ФАЙЛ: src\componets\AuthForm\Test.jsx
+================================================================================
+Путь: C:\Users\torgo\Documents\Programming\Polygon\react-app\src\componets\AuthForm\Test.jsx
+Размер: 0 байт
+================================================================================
+
+
+
+================================================================================
+ФАЙЛ: src\containers\modal\Modal.css
+================================================================================
+Путь: C:\Users\torgo\Documents\Programming\Polygon\react-app\src\containers\modal\Modal.css
+Размер: 459 байт
+================================================================================
+
+.modal-overlay {
+    background-color: rgba(15, 23, 42, 0.623);
+    backdrop-filter: blur(2px);
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9998;
+    position: fixed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-wrapper {
+    min-height: 500px;
+    min-width: 400px;
+    z-index: 9999;
+    background-color: rgba(245, 242, 242, 0.904);
+    border-radius: 26px;
+    position: fixed;
+}
+
+================================================================================
+ФАЙЛ: src\containers\modal\Modal.jsx
+================================================================================
+Путь: C:\Users\torgo\Documents\Programming\Polygon\react-app\src\containers\modal\Modal.jsx
+Размер: 7,893 байт
+================================================================================
+
+import React, {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+  useCallback,
+} from 'react';
+import { createPortal } from 'react-dom';
+import './Modal.css';
+
+const ModalContext = createContext(null);
+
+// Приведение одиночного объекта или массива к единому списку с гарантированными id
+const normalizeItems = (rawItems) => {
+  const list = Array.isArray(rawItems)
+    ? rawItems
+    : rawItems && typeof rawItems === 'object'
+    ? [rawItems]
+    : [];
+
+  return list.map((item, idx) => ({
+    ...item,
+    id:
+      item.id ??
+      `tab-${Date.now()}-${idx}-${Math.random().toString(36).slice(2, 7)}`,
+  }));
+};
+
+export const Modal = ({
+  isOpen,
+  onClose,
+  items = [],
+  activeId,
+  onTabChange,
+  headerMode = 'auto', // 'auto' | 'title' | 'tabs' | 'none'
+}) => {
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        onClose();
+      }
+    };
+
+    if (isOpen) {
+      window.addEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = 'hidden';
+    }
+
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = '';
+    };
+  }, [isOpen, onClose]);
+
+  if (!isOpen || items.length === 0) {
+    return null;
+  }
+
+  const currentItem = items.find((item) => item.id === activeId) || items[0];
+
+  const handleContentClick = (event) => {
+    event.stopPropagation();
+  };
+
+  // Определяем, в каком виде выводить шапку
+  const resolvedMode =
+    headerMode === 'auto'
+      ? items.length > 1
+        ? 'tabs'
+        : 'title'
+      : headerMode;
+
+  const renderHeader = () => {
+    if (resolvedMode === 'none') {
+      return null;
+    }
+
+    // Режим текстового заголовка (для 1 элемента или при принудительном headerMode: 'title')
+    if (resolvedMode === 'title') {
+      return currentItem.label ? (
+        <span className="modal-single-title">{currentItem.label}</span>
+      ) : null;
+    }
+
+    // Режим кнопок-переключателей
+    return (
+      <div className="modal-tabs-list">
+        {items.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            className={
+              item.id === currentItem.id
+                ? 'modal-tab-button-active'
+                : 'modal-tab-button'
+            }
+            onClick={() => onTabChange(item.id)}
+          >
+            {item.label}
+          </button>
+        ))}
+      </div>
+    );
+  };
+
+  const headerContent = renderHeader();
+
+  return createPortal(
+    <div className="modal-overlay" onClick={onClose}>
+      <div className="modal-wrapper" onClick={handleContentClick}>
+        {headerContent ? (
+          <div className="modal-header">{headerContent}</div>
+        ) : null}
+
+        <div className="modal-body">{currentItem.content}</div>
+      </div>
+    </div>,
+    document.body
+  );
+};
+
+export const ModalProvider = ({ children }) => {
+  const [modalState, setModalState] = useState(null);
+
+  // Открыть модалку
+  const openModal = useCallback((rawItems, options = {}) => {
+    const items = normalizeItems(rawItems);
+    if (items.length === 0) return;
+
+    // Поддержка обратной совместимости со старым флагом showLabel
+    const mode =
+      options.headerMode ??
+      (options.showLabel === false ? 'none' : 'auto');
+
+    setModalState({
+      items,
+      activeId: options.initialTabId ?? items[0].id,
+      headerMode: mode,
+    });
+  }, []);
+
+  const closeModal = useCallback(() => {
+    setModalState(null);
+  }, []);
+
+  // Переключиться на конкретный раздел по id
+  const setActiveTab = useCallback((id) => {
+    setModalState((prev) => (prev ? { ...prev, activeId: id } : null));
+  }, []);
+
+  // Переключиться на следующий раздел по списку
+  const nextTab = useCallback(() => {
+    setModalState((prev) => {
+      if (!prev || prev.items.length <= 1) return prev;
+      const currentIndex = prev.items.findIndex((i) => i.id === prev.activeId);
+      const nextIndex = (currentIndex + 1) % prev.items.length;
+      return { ...prev, activeId: prev.items[nextIndex].id };
+    });
+  }, []);
+
+  // Переключиться на предыдущий раздел по списку
+  const prevTab = useCallback(() => {
+    setModalState((prev) => {
+      if (!prev || prev.items.length <= 1) return prev;
+      const currentIndex = prev.items.findIndex((i) => i.id === prev.activeId);
+      const prevIndex =
+        (currentIndex - 1 + prev.items.length) % prev.items.length;
+      return { ...prev, activeId: prev.items[prevIndex].id };
+    });
+  }, []);
+
+  // Заменить текущий активный раздел новым (удобно для одиночных экранов с label)
+  const replaceTab = useCallback((newItem) => {
+    const [normalized] = normalizeItems(newItem);
+    if (!normalized) return null;
+
+    setModalState((prev) => {
+      if (!prev) {
+        return {
+          items: [normalized],
+          activeId: normalized.id,
+          headerMode: 'auto',
+        };
+      }
+
+      const nextItems = prev.items.map((item) =>
+        item.id === prev.activeId ? normalized : item
+      );
+
+      return {
+        ...prev,
+        items: nextItems,
+        activeId: normalized.id,
+      };
+    });
+
+    return normalized.id;
+  }, []);
+
+  // Добавить раздел в список
+  const addTab = useCallback((newItem, { activate = true } = {}) => {
+    const [normalized] = normalizeItems(newItem);
+    if (!normalized) return null;
+
+    setModalState((prev) => {
+      if (!prev) {
+        return {
+          items: [normalized],
+          activeId: normalized.id,
+          headerMode: 'auto',
+        };
+      }
+
+      const exists = prev.items.some((item) => item.id === normalized.id);
+      const nextItems = exists
+        ? prev.items.map((item) =>
+            item.id === normalized.id ? normalized : item
+          )
+        : [...prev.items, normalized];
+
+      return {
+        ...prev,
+        items: nextItems,
+        activeId: activate ? normalized.id : prev.activeId,
+      };
+    });
+
+    return normalized.id;
+  }, []);
+
+  // Удалить раздел по id
+  const removeTab = useCallback((idToRemove) => {
+    setModalState((prev) => {
+      if (!prev) return null;
+
+      const nextItems = prev.items.filter((item) => item.id !== idToRemove);
+      if (nextItems.length === 0) {
+        return null;
+      }
+
+      const nextActiveId =
+        prev.activeId === idToRemove ? nextItems[0].id : prev.activeId;
+
+      return {
+        ...prev,
+        items: nextItems,
+        activeId: nextActiveId,
+      };
+    });
+  }, []);
+
+  return (
+    <ModalContext.Provider
+      value={{
+        openModal,
+        closeModal,
+        addTab,
+        removeTab,
+        replaceTab,
+        setActiveTab,
+        nextTab,
+        prevTab,
+      }}
+    >
+      {children}
+      <Modal
+        isOpen={Boolean(modalState)}
+        onClose={closeModal}
+        items={modalState?.items}
+        activeId={modalState?.activeId}
+        onTabChange={setActiveTab}
+        headerMode={modalState?.headerMode}
+      />
+    </ModalContext.Provider>
+  );
+};
+
+export const useModal = () => {
+  const context = useContext(ModalContext);
+  if (!context) {
+    throw new Error('Хук useModal должен использоваться внутри ModalProvider');
+  }
+  return context;
+};

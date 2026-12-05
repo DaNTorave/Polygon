@@ -1,0 +1,230 @@
+.modal-overlay {
+  /* Палитра фонов и поверхностей */
+  --modal-overlay-bg: rgba(15, 23, 42, 0.65);
+  --modal-bg: #f5f2f2;
+  --modal-header-bg: #e4e0e0;
+  --modal-tab-hover-bg: #ebe7e7;
+
+  /* Текст и акценты */
+  --modal-text-primary: #0f172a;
+  --modal-text-body: #1e293b;
+  --modal-text-muted: #64748b;
+  --modal-accent: #0f172a;
+
+  /* Границы и скроллбар */
+  --modal-border-color: #d6d1d1;
+  --modal-outline-color: #e2e8f0;
+  --modal-scrollbar-thumb: #cbd5e1;
+  --modal-scrollbar-thumb-hover: #94a3b8;
+
+  /* Геометрия, тени и эффекты */
+  --modal-radius: 26px;
+  --modal-mobile-radius: 24px;
+  --modal-blur: 4px;
+  --modal-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.45);
+  --modal-transition-speed: 0.2s;
+
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9998;
+  background-color: var(--modal-overlay-bg);
+  backdrop-filter: blur(var(--modal-blur));
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: clamp(12px, 3vw, 32px);
+  box-sizing: border-box;
+  animation: modalFadeIn var(--modal-transition-speed) ease-out forwards;
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalSlideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes contentFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modal-wrapper {
+  position: relative;
+  z-index: 9999;
+  width: min(460px, 100%);
+  min-height: min(440px, 80dvh);
+  max-height: 90dvh;
+  background-color: var(--modal-bg);
+  border-radius: var(--modal-radius);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow: var(--modal-shadow), 0 0 0 1px var(--modal-outline-color);
+  animation: modalSlideIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.modal-header {
+  display: flex;
+  flex-shrink: 0;
+  background-color: var(--modal-header-bg);
+  border-bottom: 1px solid var(--modal-border-color);
+}
+
+.modal-single-title {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 16px 20px;
+  background-color: var(--modal-bg);
+  color: var(--modal-text-primary);
+  font-size: clamp(16px, 2vw, 19px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  box-shadow: inset 0 -3px 0 var(--modal-accent);
+}
+
+.modal-tabs-list {
+  flex: 1;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.modal-tabs-list::-webkit-scrollbar {
+  display: none;
+}
+
+.modal-tab-button,
+.modal-tab-button-active {
+  flex: 1 0 auto;
+  border: none;
+  padding: 15px 18px;
+  font-size: clamp(14px, 1.5vw, 16px);
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--modal-transition-speed) ease,
+    color var(--modal-transition-speed) ease,
+    box-shadow var(--modal-transition-speed) ease;
+}
+
+.modal-tab-button {
+  background-color: transparent;
+  color: var(--modal-text-muted);
+}
+
+.modal-tab-button:hover {
+  background-color: var(--modal-tab-hover-bg);
+  color: var(--modal-text-body);
+}
+
+.modal-tab-button-active {
+  background-color: var(--modal-bg);
+  color: var(--modal-text-primary);
+  box-shadow: inset 0 -3px 0 var(--modal-accent);
+}
+
+.modal-body {
+  background-color: transparent;
+  color: var(--modal-text-body);
+  flex: 1;
+  padding: clamp(18px, 4vw, 28px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  animation: contentFadeIn var(--modal-transition-speed) ease-out;
+}
+
+.modal-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.modal-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.modal-body::-webkit-scrollbar-thumb {
+  background-color: var(--modal-scrollbar-thumb);
+  border-radius: 999px;
+}
+
+.modal-body::-webkit-scrollbar-thumb:hover {
+  background-color: var(--modal-scrollbar-thumb-hover);
+}
+
+/* Адаптация под мобильные экраны (до 480px) */
+@media (max-width: 480px) {
+  .modal-overlay {
+    padding: 0;
+    align-items: flex-end;
+  }
+
+  .modal-wrapper {
+    width: 100%;
+    min-height: 55dvh;
+    max-height: 92dvh;
+    border-radius: var(--modal-mobile-radius) var(--modal-mobile-radius) 0 0;
+    animation: modalSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .modal-tab-button,
+  .modal-tab-button-active {
+    padding: 14px 12px;
+  }
+
+  .modal-body {
+    padding-bottom: calc(20px + env(safe-area-inset-bottom));
+  }
+}
+
+/* Адаптация под широкие и 2K/4K мониторы (от 1600px) */
+@media (min-width: 1600px) {
+  .modal-wrapper {
+    width: 540px;
+    min-height: 520px;
+    border-radius: calc(var(--modal-radius) + 4px);
+  }
+
+  .modal-tab-button,
+  .modal-tab-button-active {
+    padding: 18px 24px;
+  }
+}
